@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d12"><title>N0R0</title>
+<style>
+:root{--bg:#0d0d12;--s1:#15151c;--s2:#1d1d27;--s3:#282836;--ac:#6a4bc4;--ac2:#9a82e8;--tx:#ececf3;--mu:#8b8ba0;--ok:#3fa56b;--er:#d9534f}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;color-scheme:dark}
+button,input,select,textarea{font:inherit;color:inherit;border:0;outline:0;background:none}
+button{cursor:pointer;transition:transform .12s,background .15s}button:active{transform:scale(.95)}
+#app{position:fixed;inset:0;max-width:520px;margin:auto;overflow:hidden;background:var(--bg)}
+.scr,.ov{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s,transform .3s;padding-top:env(safe-area-inset-top)}
+.scr.on{opacity:1;pointer-events:auto}
+.ov{background:var(--bg);transform:translateX(100%);opacity:1;z-index:5}.ov.on{transform:none;pointer-events:auto}
+.mu{color:var(--mu)}.c{display:flex;align-items:center;justify-content:center}
+input:not([type=checkbox]):not([type=file]),textarea,select{background:var(--s2);border-radius:14px;padding:14px;width:100%;margin-bottom:10px}
+select{appearance:none;width:auto;margin:0;padding:8px 12px;background:var(--s3)}
+.pri{background:linear-gradient(135deg,var(--ac),#503a99);border-radius:14px;padding:14px;width:100%;font-weight:600}
+.ghost{border:1px solid var(--ac);border-radius:14px;padding:13px;width:100%;margin-top:12px}
+.ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.ic:active{background:var(--s3)}
+/* splash/auth/setup */
+#splash{align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#2a1f4d,var(--bg) 60%)}
+#splash h1,.ac h1{font-size:44px;letter-spacing:3px;font-style:italic}
+#splash svg{animation:pop 1s ease both}@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-6deg)}}
+.bar{width:150px;height:4px;background:var(--s3);border-radius:4px;margin-top:40px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);animation:ld 1.4s ease forwards}@keyframes ld{from{width:0}to{width:100%}}
+.ac,.sc{margin:auto 0;padding:24px;text-align:center;overflow:auto;max-height:100%}.sc{text-align:left}
+.ac form{margin-top:22px;text-align:left}.row2{display:flex;gap:10px}.ph{display:block;background:var(--s2);border-radius:14px;padding:14px;margin-bottom:12px;color:var(--mu)}
+pre{background:var(--s1);padding:10px;border-radius:12px;font-size:11px;overflow:auto;max-height:180px;margin:6px 0 12px;white-space:pre-wrap}
+/* main */
+#hd{padding:12px 16px 6px;flex:none}.hr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.hr h2{flex:1;font-size:20px}
+.logo{flex:1;text-align:center;font-style:italic;letter-spacing:3px;font-size:22px;font-weight:700}
+.sb{display:flex;align-items:center;gap:8px;background:var(--s2);border-radius:14px;padding:0 12px;color:var(--mu)}.sb input{margin:0;padding:12px 0;background:none!important}
+#ct{flex:1;overflow:auto;padding:0 8px 80px}
+#nv{display:flex;background:var(--s1);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #ffffff0d;flex:none}
+#nv button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mu);padding:6px}#nv .on{color:var(--ac2)}
+.li{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:14px;width:100%;text-align:left}.li:active{background:var(--s2)}
+.li .m{flex:1;min-width:0}.li .m b,.li .m small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li small{color:var(--mu)}
+.rt{text-align:right;font-size:12px;color:var(--mu)}.bd{background:var(--ac);color:#fff;border-radius:10px;min-width:20px;padding:1px 6px;font-size:12px;display:inline-block;margin-top:4px}
+.av{border-radius:50%;background:var(--s3);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--ac2);flex:none;position:relative;background-size:cover;background-position:center}
+.dot{position:absolute;right:0;bottom:0;width:30%;height:30%;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
+.ring{padding:3px;border-radius:50%;border:2px solid var(--mu)}.ring.new{border-color:var(--ac2)}
+.fab{position:absolute;right:18px;bottom:84px;width:54px;height:54px;border-radius:50%;background:var(--ac);box-shadow:0 6px 18px #0008;z-index:2}
+.em{text-align:center;color:var(--mu);padding:50px 24px}.em button{margin-top:14px;background:var(--ac);padding:10px 18px;border-radius:12px;color:#fff}
+.sec{color:var(--mu);font-size:13px;padding:14px 8px 4px}
+.st{padding:14px 12px;display:flex;gap:12px;align-items:center;width:100%;background:var(--s1);border-radius:14px;margin-bottom:6px;text-align:left}.st>span:first-of-type{flex:1}
+.sw{flex:none}
+/* chat */
+#chd{display:flex;align-items:center;gap:6px;padding:8px 8px;background:var(--s1)}#chd .li{padding:0;flex:1}
+#up{height:3px;background:var(--s3)}#up i{display:block;height:100%;background:var(--ac2);width:0}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.b{max-width:82%;padding:8px 10px 4px;border-radius:16px;word-wrap:break-word;white-space:pre-wrap;animation:in .2s}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.b.me{align-self:flex-end;background:#3b2c70;border-bottom-right-radius:4px}.b.ot{align-self:flex-start;background:var(--s2);border-bottom-left-radius:4px}
+.mt{display:flex;gap:4px;justify-content:flex-end;font-size:11px;color:#ffffff88;align-items:center;margin-top:2px}.mt .rd{color:#8fd0ff}
+.mi{max-width:100%;border-radius:12px;display:block;margin-bottom:4px;max-height:300px}.b audio{max-width:100%;height:38px}
+.rp{border-left:3px solid var(--ac2);background:#0003;padding:4px 8px;border-radius:6px;font-size:13px;margin-bottom:4px;color:var(--mu)}.rp b{display:block;color:var(--ac2)}
+.del{color:var(--mu)}.fl{display:flex;gap:6px;color:var(--ac2);align-items:center;text-decoration:none}
+#rb{padding:0 10px}.rbar{display:flex;align-items:center;gap:8px;background:var(--s2);padding:8px 12px;border-radius:12px 12px 0 0;border-left:3px solid var(--ac2);font-size:13px}.rbar span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.rbar audio{flex:1;height:34px;min-width:0}
+.rec{color:var(--er);animation:bl 1s infinite}@keyframes bl{50%{opacity:.3}}
+#comp{display:flex;align-items:flex-end;gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--s1)}
+#inp{margin:0;max-height:110px;resize:none;border-radius:22px;padding:11px 14px}
+#snd{background:var(--ac);color:#fff}#emp{display:none;flex-wrap:wrap;gap:4px;padding:8px;background:var(--s1)}#emp.on{display:flex}#emp button{font-size:22px;width:40px;height:40px}
+/* sheet */
+#sheet{position:absolute;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .2s}#sheet.on{opacity:1;pointer-events:auto}
+.sh{background:var(--s1);width:100%;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:88%;overflow:auto;animation:up .25s}@keyframes up{from{transform:translateY(40px)}}
+.sh h3{margin-bottom:10px}.it{display:block;width:100%;text-align:left;padding:14px 10px;border-radius:12px}.it:active{background:var(--s2)}.dg{color:var(--er)}
+.tr{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;gap:10px}
+#toast{position:absolute;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));background:var(--s3);padding:12px 16px;border-radius:14px;z-index:40;transform:translateY(-140%);transition:transform .3s;box-shadow:0 6px 20px #000a}#toast.on{transform:none}
+#fs{position:absolute;inset:0;background:#000;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center}#fs.on{display:flex}#fs img,#fs video{max-width:100%;max-height:82%}
+.pbar{display:flex;gap:4px;position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:60px}.pbar i{flex:1;height:3px;background:#fff4;border-radius:3px}.pbar i.d{background:#fff}
+.tx{padding:30px;text-align:center;font-size:24px;background:linear-gradient(135deg,#3b2c70,#1d1d27);width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+::-webkit-scrollbar{width:0}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div id="app">
+<section id="splash" class="scr on"><div id="sl"></div><h1>N0R0</h1><p class="mu">Conectá. Compartí. Siempre.</p><div class="bar"><i></i></div></section>
+<section id="setup" class="scr"></section><section id="auth" class="scr"></section>
+<section id="main" class="scr"><header id="hd"></header><div id="ct"></div><nav id="nv"></nav></section>
+<section id="chat" class="ov"><div id="chd"></div><div id="up" hidden><i></i></div><div id="msgs"></div><div id="rb"></div><div id="emp"></div><div id="comp"></div></section>
+<div id="fs"></div><div id="sheet"></div><div id="toast"></div></div>
+<input type="file" id="fi" hidden>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ============ 1. CONFIGURACIÓN — completá estos campos (o usá la pantalla de configuración de la app) ============ */
+const FIREBASE_CONFIG={apiKey:"AIzaSyDOyWhRgQIstvdXMGNekJB5WWxjiaq0O8E",authDomain:"n0r0-62395.firebaseapp.com",projectId:"n0r0-62395",storageBucket:"n0r0-62395.firebasestorage.app",messagingSenderId:"1058419725965",appId:"1:1058419725965:web:e9c185ed53b5bddf0774c4",measurementId:"G-C4CXQLXMZS"};
+/* FCM (push): requiere un service worker (firebase-messaging-sw.js) y una clave VAPID; se activa al empaquetar el APK. No implementado en esta versión. */
+
+const RULES_FS=`rules_version='2';
+service cloud.firestore{match /databases/{d}/documents{
+function ok(){return request.auth!=null}
+match /usernames/{n}{allow read:if true;allow create:if ok()&&request.resource.data.uid==request.auth.uid;allow delete:if ok()&&resource.data.uid==request.auth.uid}
+match /users/{u}{allow read:if ok();allow create,update:if request.auth.uid==u;
+ match /contacts/{c}{allow read:if request.auth.uid==u;allow create:if request.auth.uid==u||(request.auth.uid==c&&exists(/databases/$(d)/documents/contactRequests/$(u+'_'+c)));allow delete:if request.auth.uid in [u,c]}
+ match /blocked/{c}{allow read,write:if request.auth.uid==u}}
+match /contactRequests/{r}{allow read:if ok()&&request.auth.uid in [resource.data.from,resource.data.to];allow create:if request.resource.data.from==request.auth.uid;allow update,delete:if ok()&&request.auth.uid in [resource.data.from,resource.data.to]}
+match /chats/{c}{allow read:if ok()&&request.auth.uid in resource.data.participants;
+ allow create:if ok()&&request.auth.uid in c.split('_')&&request.auth.uid in request.resource.data.participants;
+ allow update:if ok()&&request.auth.uid in resource.data.participants;
+ match /messages/{m}{allow read,create:if ok()&&request.auth.uid in c.split('_');
+  allow update:if ok()&&request.auth.uid in c.split('_')&&(resource.data.sender==request.auth.uid||request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']))}}
+match /statuses/{s}{allow read:if ok();allow create:if request.resource.data.uid==request.auth.uid;allow delete:if resource.data.uid==request.auth.uid;allow update:if ok()}
+}}`;
+const RULES_ST=`rules_version='2';
+service firebase.storage{match /b/{b}/o{
+match /chats/{c}/{f}{allow read:if request.auth!=null&&request.auth.uid in c.split('_');allow write:if request.auth!=null&&request.auth.uid in c.split('_')&&request.resource.size<25*1024*1024}
+match /statuses/{u}/{f}{allow read:if request.auth!=null;allow write:if request.auth.uid==u&&request.resource.size<25*1024*1024}}}`;
+
+/* ============ 2. UTILIDADES E INTERFAZ BASE ============ */
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 5.5"/>',st:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',back:'<path d="M15 5l-7 7 7 7"/>',send:'<path d="M3 11l18-8-8 18-2-8z"/>',clip:'<path d="M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ck:'<path d="M5 12l5 5 9-10"/>',ck2:'<path d="M2 12l5 5 8-10M11 15l2 2 9-11"/>',plus:'<path d="M12 5v14M5 12h14"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',up:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',pal:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.200.2-2.500 1.500-2.500H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.1"/>',qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 14v6h-3"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14a4.500 4.500 0 0 0 8 0M9 9.500v.1M15 9.500v.1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',file:'<path d="M6 3h8l5 5v13H6zM14 3v5h5"/>'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const logo=s=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a82e8"/><stop offset="1" stop-color="#4a3290"/></linearGradient></defs><path d="M8 54V12l15 7v22L45 10h11v44l-15-7V25L22 54z" fill="url(#g)"/></svg>`;
+$('#sl').innerHTML=logo(120);
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3500)}
+function show(id){$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id))}
+const close=()=>$('#sheet').classList.remove('on');
+function modal(html,map={}){const m=$('#sheet');m.innerHTML=`<div class="sh">${html}</div>`;m.classList.add('on');m.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&map[b.dataset.a]){if(!b.hasAttribute('data-k'))close();map[b.dataset.a](b)}else if(e.target===m)close()}}
+const sheet=(t,items)=>modal(`<h3>${t}</h3>`+items.map((x,i)=>`<button class="it ${x[2]||''}" data-a="${i}">${x[0]}</button>`).join(''),Object.fromEntries(items.map((x,i)=>[i,x[1]])));
+const ask=(q,fn)=>sheet(q,[['Confirmar',fn,'dg'],['Cancelar',()=>{}]]);
+const hm=d=>d?(d.toDate?d.toDate():d).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}):'';
+const T=d=>{if(!d)return'';d=d.toDate?d.toDate():d;const n=new Date();return d.toDateString()===n.toDateString()?hm(d):n-d<1728e5?'Ayer':d.toLocaleDateString('es')};
+const nm=u=>u?`${u.first} ${u.last}`:'…';
+function err(e){console.error(e);const c=e.code||'';toast(c.includes('permission')?'Sin permisos: revisá las reglas de seguridad de Firebase.':c.includes('network')?'Sin conexión. Revisá tu internet.':e.message||'Ocurrió un error.')}
+function shrink(f,max=1280){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(r,'image/jpeg',.82)};i.src=URL.createObjectURL(f)})}
+const toData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+function pick(accept,capture,cb){const f=$('#fi');f.value='';f.accept=accept;capture?f.setAttribute('capture',capture):f.removeAttribute('capture');f.onchange=()=>f.files[0]&&cb(f.files[0]);f.click()}
+
+/* ============ 3. ESTADO Y AUTENTICACIÓN ============ */
+let cfg=FIREBASE_CONFIG.apiKey?FIREBASE_CONFIG:JSON.parse(localStorage.getItem('noro_fb')||'null');
+let auth,db,st,me=null,unsubs=[],regBusy=false;
+const S={tab:'chats',chats:[],contacts:[],reqs:[],blocked:[],users:{},sts:[],chat:null,msgs:[],reply:null,edit:null,q:'',found:[],emo:false};
+const ts=()=>firebase.firestore.FieldValue.serverTimestamp(),inc=n=>firebase.firestore.FieldValue.increment(n);
+const cid=p=>[me.uid,p].sort().join('_');
+const canSee=(u,k)=>{const v=u?.privacy?.[k]||'all';return u?.uid===me.uid||v==='all'||(v==='contacts'&&S.contacts.includes(u.uid))};
+
+function setupView(){show('setup');const f=['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'];
+$('#setup').innerHTML=`<div class="sc"><div class="c">${logo(60)}</div><h2 style="margin:10px 0">Conectar con Firebase</h2><p class="mu" style="margin-bottom:14px">N0R0 todavía no tiene credenciales. Creá un proyecto en console.firebase.google.com, registrá una app web y pegá sus datos acá (o en FIREBASE_CONFIG dentro de index.html).</p><form id="sf">${f.map(k=>`<input name="${k}" placeholder="${k}" required autocapitalize="off">`).join('')}<button class="pri">Guardar y continuar</button></form>
+<h3 style="margin:18px 0 6px">Qué activar en Firebase</h3><p class="mu">1) Authentication → método Correo/Contraseña. 2) Firestore Database. 3) Storage. 4) Pegá estas reglas. 5) Firestore → TTL: política sobre el campo <b>expiresAt</b> de la colección <b>statuses</b> (borrado real a las 24 h).</p><b>Reglas de Firestore</b><pre>${esc(RULES_FS)}</pre><b>Reglas de Storage</b><pre>${esc(RULES_ST)}</pre></div>`;
+$('#sf').onsubmit=e=>{e.preventDefault();localStorage.setItem('noro_fb',JSON.stringify(Object.fromEntries(new FormData(e.target))));location.reload()}}
+
+function authView(reg){show('auth');let photo=null;
+$('#auth').innerHTML=`<div class="ac">${logo(70)}<h1>N0R0</h1><p class="mu">${reg?'Creá tu cuenta':'Iniciá sesión en tu cuenta'}</p><form id="af">${reg?`<div class="row2"><input name="first" placeholder="Nombre" required><input name="last" placeholder="Apellido" required></div><input name="user" placeholder="Nombre de usuario" autocapitalize="off" pattern="[A-Za-z0-9_.]{3,20}" title="3 a 20 letras, números, punto o guion bajo" required><input name="phone" type="tel" placeholder="Teléfono (opcional)">`:`<input name="user" placeholder="Usuario o email" autocapitalize="off" required>`}<input name="pw" type="password" placeholder="Contraseña" minlength="6" required>${reg?`<label class="ph" id="pl">Foto de perfil (opcional)</label>`:''}<button class="pri">${reg?'Crear cuenta':'Iniciar sesión'}</button></form><button class="ghost" id="sw">${reg?'Ya tengo cuenta':'Registrarse'}</button>${reg?'':'<p class="mu" style="margin-top:16px" id="fp">¿Olvidaste tu contraseña?</p>'}</div>`;
+$('#sw').onclick=()=>authView(!reg);if(!reg)$('#fp').onclick=()=>toast('La recuperación requiere un email real asociado a la cuenta. Todavía no está disponible.');
+if(reg)$('#pl').onclick=()=>pick('image/*',null,async f=>{photo=await toData(await shrink(f,256));$('#pl').textContent='Foto seleccionada'});
+$('#af').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),btn=e.target.querySelector('.pri');btn.disabled=true;btn.textContent='Un momento…';
+try{if(!reg){const id=d.user.trim();await auth.signInWithEmailAndPassword(id.includes('@')?id:id.toLowerCase()+'@noro.app',d.pw)}
+else{const u=d.user.trim().toLowerCase();if((await db.doc('usernames/'+u).get()).exists)throw Error('Ese nombre de usuario ya está en uso.');regBusy=true;
+const c=await auth.createUserWithEmailAndPassword(u+'@noro.app',d.pw),uid=c.user.uid;
+const doc={uid,first:d.first.trim(),last:d.last.trim(),username:u,usernameLower:u,searchName:(d.first+' '+d.last).trim().toLowerCase(),photo,phone:d.phone||'',bio:'Disponible en N0R0',online:true,lastSeen:ts(),createdAt:ts(),privacy:{photo:'all',lastSeen:'all',online:true,receipts:true}};
+try{await db.runTransaction(async t=>{const r=db.doc('usernames/'+u);if((await t.get(r)).exists)throw Error('Ese nombre de usuario ya está en uso.');t.set(r,{uid});t.set(db.doc('users/'+uid),doc)})}catch(x){await c.user.delete();throw x}
+regBusy=false;enter(uid)}}
+catch(x){regBusy=false;btn.disabled=false;btn.textContent=reg?'Crear cuenta':'Iniciar sesión';const c=x.code||'';toast(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found')?'Usuario o contraseña incorrectos.':c.includes('email-already')?'Ese nombre de usuario ya está en uso.':x.message)}}}
+
+/* ============ 4. BASE DE DATOS: ESCUCHAS EN TIEMPO REAL ============ */
+async function loadU(ids){await Promise.all(ids.filter(i=>i&&!S.users[i]).map(async i=>{const d=await db.doc('users/'+i).get();if(d.exists)S.users[i]=d.data()}))}
+let stUnsub;
+function subSt(){stUnsub&&stUnsub();const ids=[me.uid,...S.contacts].slice(0,30);stUnsub=db.collection('statuses').where('uid','in',ids).onSnapshot(s=>{S.sts=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.expiresAt.toMillis()>Date.now()).sort((a,b)=>a.createdAt?.toMillis()-b.createdAt?.toMillis());loadU(ids).then(fill)},err)}
+async function enter(uid){unsubs.forEach(u=>u());unsubs=[];const u=db.doc('users/'+uid),c=db.collection('chats').where('participants','array-contains',uid);
+const first=await u.get();if(!first.exists){await auth.signOut();return authView(false)}
+me=first.data();S.users[uid]=me;let init=true;
+unsubs.push(u.onSnapshot(d=>{me=d.data();S.users[uid]=me}),
+db.collection(`users/${uid}/contacts`).onSnapshot(s=>{S.contacts=s.docs.map(d=>d.id);loadU(S.contacts).then(fill);subSt()},err),
+db.collection(`users/${uid}/blocked`).onSnapshot(s=>{S.blocked=s.docs.map(d=>d.id);fill()},err),
+db.collection('contactRequests').where('to','==',uid).where('status','==','pending').onSnapshot(s=>{s.docChanges().forEach(ch=>{if(ch.type==='added'&&!init)notify('Nueva solicitud','Alguien quiere agregarte como contacto')});S.reqs=s.docs.map(d=>({id:d.id,...d.data()}));loadU(S.reqs.map(r=>r.from)).then(fill)},err),
+c.onSnapshot(s=>{s.docChanges().forEach(ch=>{const d=ch.doc.data();if(ch.type==='modified'&&d.lastSender&&d.lastSender!==uid&&!(S.chat&&S.chat.id===ch.doc.id&&!document.hidden)&&!S.blocked.includes(d.lastSender))loadU([d.lastSender]).then(()=>notify(nm(S.users[d.lastSender]),d.lastMessage))});
+S.chats=s.docs.map(d=>({id:d.id,...d.data()}));loadU(S.chats.flatMap(x=>x.participants)).then(()=>{fill();S.chat&&hdr()});init=false},err));
+pres(true);go('chats');show('main')}
+const pres=o=>me&&db.doc('users/'+me.uid).update({online:o,lastSeen:ts()}).catch(()=>{});
+document.addEventListener('visibilitychange',()=>{pres(!document.hidden);!document.hidden&&markRead()});addEventListener('pagehide',()=>pres(false));
+function notify(t,b){if(localStorage.noroN==='0')return;toast(t+': '+b);if('Notification'in window&&Notification.permission==='granted'&&document.hidden)new Notification(t,{body:b})}
+
+/* ============ 5. PANTALLA PRINCIPAL ============ */
+const av=(u,s=48,dot)=>{const ph=u&&u.photo&&canSee(u,'photo');return `<div class="av" style="width:${s}px;height:${s}px;font-size:${s/2.6}px;${ph?`background-image:url(${u.photo})`:''}">${ph?'':esc((u?.first||'?')[0]+(u?.last||'')[0])}${dot&&u&&u.online&&u.privacy?.online!==false?'<i class="dot"></i>':''}</div>`};
+const TABS=[['chats','chat','Chats'],['contacts','users','Contactos'],['statuses','st','Estados'],['settings','gear','Ajustes']];
+function go(t){S.tab=t;S.q='';S.found=[];$('#nv').innerHTML=TABS.map(x=>`<button data-t="${x[0]}" class="${x[0]===t?'on':''}">${ic(x[1])}${x[2]}</button>`).join('');
+$('#nv').onclick=e=>{const b=e.target.closest('[data-t]');b&&go(b.dataset.t)};
+const sb=ph=>`<div class="sb">${ic('search',18)}<input id="q" placeholder="${ph}"></div>`;
+$('#hd').innerHTML=t==='chats'?`<div class="hr"><span class="ic" style="opacity:0">.</span><div class="logo">N0R0</div><button class="ic" id="hp">${av(me,38)}</button></div>${sb('Buscar chats…')}`:t==='contacts'?`<div class="hr"><h2>Contactos</h2></div>${sb('Buscar por usuario o nombre…')}`:t==='statuses'?`<div class="hr"><h2>Estados</h2></div>`:`<div class="hr"><h2>Ajustes</h2></div>`;
+const q=$('#q'),hp=$('#hp');hp&&(hp.onclick=()=>prof(me.uid));let dt;q&&(q.oninput=()=>{S.q=q.value.trim().toLowerCase();if(t==='contacts'){clearTimeout(dt);dt=setTimeout(remote,350)}fill()});fill()}
+function fill(){if(!me)return;({chats:fChats,contacts:fContacts,statuses:fSts,settings:fSet})[S.tab]()}
+function fChats(){const l=S.chats.map(c=>({...c,p:c.participants.find(x=>x!==me.uid)})).filter(c=>c.lastAt&&!S.blocked.includes(c.p)&&(!S.q||nm(S.users[c.p]).toLowerCase().includes(S.q)||(c.lastMessage||'').toLowerCase().includes(S.q))).sort((a,b)=>b.lastAt.toMillis()-a.lastAt.toMillis());
+$('#ct').innerHTML=l.length?l.map(c=>{const u=S.users[c.p],n=c.unread?.[me.uid]||0;return `<button class="li" data-c="${c.p}">${av(u,52,1)}<div class="m"><b>${esc(nm(u))}</b><small>${c.lastSender===me.uid?'Vos: ':''}${esc(c.lastMessage)}</small></div><div class="rt">${T(c.lastAt)}${n?`<br><span class="bd">${n}</span>`:''}</div></button>`}).join('')+'<button class="fab c" id="nf">'+ic('chat')+'</button>':`<div class="em">${ic('chat',44)}<p style="margin-top:10px">${S.q?'Sin resultados.':'Todavía no tenés conversaciones.'}</p><button id="nf">Buscar contactos</button></div>`;
+$$('[data-c]').forEach(b=>b.onclick=()=>openChat(b.dataset.c));const n=$('#nf');n&&(n.onclick=()=>go('contacts'))}
+async function remote(){const q=S.q;if(q.length<2){S.found=[];return fill()}const r=f=>db.collection('users').where(f,'>=',q).where(f,'<=',q+'\uf8ff').limit(10).get();
+try{const [a,b]=await Promise.all([r('usernameLower'),r('searchName')]);const m={};[...a.docs,...b.docs].forEach(d=>{if(d.id!==me.uid){m[d.id]=d.data();S.users[d.id]=d.data()}});S.found=Object.keys(m)}catch(e){err(e)}fill()}
+function fContacts(){const q=S.q,mine=S.contacts.filter(i=>!S.blocked.includes(i)&&(!q||(nm(S.users[i])+S.users[i]?.username).toLowerCase().includes(q)));
+const row=(i,x)=>`<button class="li" data-p="${i}">${av(S.users[i],48,1)}<div class="m"><b>${esc(nm(S.users[i]))}</b><small>@${esc(S.users[i]?.username)}</small></div>${x||''}</button>`;
+let h='';if(!q&&S.reqs.length)h+=`<div class="sec">Solicitudes (${S.reqs.length})</div>`+S.reqs.map(r=>`<div class="li">${av(S.users[r.from],48)}<div class="m"><b>${esc(nm(S.users[r.from]))}</b><small>@${esc(S.users[r.from]?.username)}</small></div><button class="ic" style="color:var(--ok)" data-ac="${r.id}">${ic('ck')}</button><button class="ic dg" data-rj="${r.id}">${ic('x')}</button></div>`).join('');
+h+=`<div class="sec">${q?'En tus contactos':'Tus contactos'}</div>`+(mine.length?mine.map(i=>row(i)).join(''):`<p class="mu" style="padding:8px">${q?'Ninguno coincide.':'Buscá personas por su nombre de usuario para agregarlas.'}</p>`);
+const f=S.found.filter(i=>!S.contacts.includes(i));if(q&&f.length)h+=`<div class="sec">Otras personas</div>`+f.map(i=>row(i,`<span class="bd">Ver</span>`)).join('');
+$('#ct').innerHTML=h;$$('[data-p]').forEach(b=>b.onclick=()=>prof(b.dataset.p));
+$$('[data-ac]').forEach(b=>b.onclick=()=>accept(b.dataset.ac));$$('[data-rj]').forEach(b=>b.onclick=()=>db.doc('contactRequests/'+b.dataset.rj).update({status:'rejected'}).catch(err))}
+async function accept(id){const r=S.reqs.find(x=>x.id===id),b=db.batch();b.update(db.doc('contactRequests/'+id),{status:'accepted'});b.set(db.doc(`users/${me.uid}/contacts/${r.from}`),{at:ts()});b.set(db.doc(`users/${r.from}/contacts/${me.uid}`),{at:ts()});try{await b.commit();toast('Contacto agregado.')}catch(e){err(e)}}
+const request=async uid=>{try{await db.doc(`contactRequests/${me.uid}_${uid}`).set({from:me.uid,to:uid,status:'pending',at:ts()});toast('Solicitud enviada.')}catch(e){err(e)}};
+const unfriend=async uid=>{try{await Promise.all([db.doc(`users/${me.uid}/contacts/${uid}`).delete(),db.doc(`users/${uid}/contacts/${me.uid}`).delete(),db.doc(`contactRequests/${me.uid}_${uid}`).delete().catch(()=>{}),db.doc(`contactRequests/${uid}_${me.uid}`).delete().catch(()=>{})]);toast('Contacto eliminado.')}catch(e){err(e)}};
+
+function prof(uid){loadU([uid]).then(()=>{const u=S.users[uid],own=uid===me.uid,isC=S.contacts.includes(uid),bl=S.blocked.includes(uid);if(!u)return toast('No se encontró el perfil.');
+const stl=own?'':u.online&&u.privacy?.online!==false?'En línea':canSee(u,'lastSeen')&&u.lastSeen?'Últ. vez '+T(u.lastSeen):'';
+modal(`<div class="c" style="flex-direction:column;gap:4px;text-align:center">${av(u,96,1)}<h3 style="margin-top:8px">${esc(nm(u))}</h3><span class="mu">@${esc(u.username)}</span><span class="mu">${stl}</span><p style="margin:8px 0">${esc(u.bio)}</p><small class="mu">Miembro desde ${u.createdAt?u.createdAt.toDate().toLocaleDateString('es',{month:'short',year:'numeric'}):''}${own&&u.phone?' · '+esc(u.phone):''}</small></div>`+(own?`<button class="it" data-a="e">Editar perfil</button><button class="it" data-a="q">Compartir mi perfil (QR)</button>`:`${isC?'<button class="it" data-a="m">Enviar mensaje</button><button class="it dg" data-a="r">Eliminar contacto</button>':bl?'':'<button class="it" data-a="s">Enviar solicitud de contacto</button>'}<button class="it dg" data-a="b">${bl?'Desbloquear':'Bloquear'}</button>`),
+{e:editProf,q:()=>qr(me),m:()=>openChat(uid),s:()=>request(uid),r:()=>ask('¿Eliminar a este contacto?',()=>unfriend(uid)),b:()=>bl?db.doc(`users/${me.uid}/blocked/${uid}`).delete().catch(err):ask('¿Bloquear a '+nm(u)+'?',async()=>{try{await db.doc(`users/${me.uid}/blocked/${uid}`).set({at:ts()});await unfriend(uid);S.chat?.peer===uid&&closeChat()}catch(e){err(e)}})})})}
+function qr(u){modal(`<div class="c" style="flex-direction:column;gap:12px"><h3>Mi perfil en N0R0</h3><div id="qrc" style="background:#fff;padding:12px;border-radius:12px"></div><b>@${esc(u.username)}</b><p class="mu" style="text-align:center">Quien te escanee puede buscarte por este usuario.</p><button class="pri" data-a="c">Copiar usuario</button></div>`,{c:()=>navigator.clipboard?.writeText(u.username).then(()=>toast('Usuario copiado.'))});
+try{new QRCode($('#qrc'),{text:'noro://u/'+u.username,width:180,height:180})}catch{$('#qrc').textContent='QR no disponible sin conexión'}}
+
+/* ============ 6. CONVERSACIONES Y MENSAJES ============ */
+let mu,pu,iv;
+function openChat(peer){if(S.blocked.includes(peer))return toast('Desbloqueá a este usuario para chatear.');loadU([peer]).then(()=>{S.chat={id:cid(peer),peer};S.msgs=[];S.reply=S.edit=null;S.emo=false;rec=null;$('#chat').classList.add('on');
+$('#comp').innerHTML=`<button class="ic" id="eb">${ic('smile')}</button><textarea id="inp" rows="1" placeholder="Escribí un mensaje…"></textarea><button class="ic" id="ab">${ic('clip')}</button><button class="ic" id="cb">${ic('cam')}</button><button class="ic" id="snd">${ic('mic')}</button>`;
+const inp=$('#inp');inp.oninput=()=>{inp.style.height='auto';inp.style.height=inp.scrollHeight+'px';$('#snd').innerHTML=ic(inp.value.trim()?'send':'mic');typing()};
+$('#snd').onclick=()=>inp.value.trim()?sendText():startRec();
+$('#eb').onclick=()=>{S.emo=!S.emo;$('#emp').classList.toggle('on',S.emo)};
+$('#emp').innerHTML=['😀','😂','😊','😍','😉','😎','🤔','😢','😮','🙏','👍','👏','🔥','❤️','🎉','👀'].map(e=>`<button>${e}</button>`).join('');$('#emp').classList.remove('on');$('#emp').onclick=e=>{if(e.target.tagName==='BUTTON'){inp.value+=e.target.textContent;inp.oninput()}};
+$('#cb').onclick=()=>pick('image/*','environment',preview);
+$('#ab').onclick=()=>sheet('Adjuntar',[['Galería',()=>pick('image/*',null,preview)],['Archivo',()=>pick('*/*',null,sendFile)]]);
+$('#rb').innerHTML='';hdr();paint();clearInterval(iv);iv=setInterval(hdr,2500);
+mu&&mu();pu&&pu();
+mu=db.collection(`chats/${S.chat.id}/messages`).orderBy('at').limitToLast(300).onSnapshot(s=>{S.msgs=s.docs.map(d=>({id:d.id,...d.data()}));paint();markRead()},err);
+pu=db.doc('users/'+peer).onSnapshot(d=>{if(d.exists){S.users[peer]=d.data();hdr()}})})}
+function closeChat(){mu&&mu();pu&&pu();clearInterval(iv);S.chat=null;rec&&rec.r&&rec.r.state!=='inactive'&&stopRec(true);$('#chat').classList.remove('on')}
+function hdr(){if(!S.chat)return;const u=S.users[S.chat.peer],c=S.chats.find(x=>x.id===S.chat.id),tp=Date.now()-(c?.typing?.[S.chat.peer]||0)<5000;
+const stl=tp?'escribiendo…':u?.online&&u.privacy?.online!==false?'En línea':canSee(u,'lastSeen')&&u?.lastSeen?'Últ. vez '+T(u.lastSeen):'';
+$('#chd').innerHTML=`<button class="ic" id="bk">${ic('back')}</button><button class="li" id="pf">${av(u,40,1)}<div class="m"><b>${esc(nm(u))}</b><small style="${tp?'color:var(--ac2)':''}">${stl}</small></div></button>`;$('#bk').onclick=closeChat;$('#pf').onclick=()=>prof(S.chat.peer)}
+let lt=0;function typing(){if(Date.now()-lt<2500)return;lt=Date.now();db.doc('chats/'+S.chat.id).set({participants:[me.uid,S.chat.peer],typing:{[me.uid]:Date.now()}},{merge:true}).catch(()=>{})}
+function bub(m){const mine=m.sender===me.uid;let c='';
+if(m.deleted)c='<i class="del">Mensaje eliminado</i>';else{if(m.replyTo)c+=`<div class="rp"><b>${esc(m.replyTo.name)}</b>${esc(m.replyTo.text)}</div>`;
+if(m.type==='image')c+=`<img class="mi" src="${esc(m.url)}" data-v="${esc(m.url)}">`;else if(m.type==='audio')c+=`<audio controls preload="metadata" src="${esc(m.url)}"></audio>`;else if(m.type==='file')c+=`<a class="fl" href="${esc(m.url)}" target="_blank" download="${esc(m.name)}">${ic('file',18)} ${esc(m.name)}</a>`;
+if(m.text)c+=`<div>${esc(m.text)}</div>`}
+return `<div class="b ${mine?'me':'ot'}" data-id="${m.id}">${m.fwd&&!m.deleted?'<small class="mu">Reenviado</small>':''}${c}<span class="mt">${m.edited&&!m.deleted?'editado ':''}${hm(m.at||new Date())}${mine?`<span class="${m.status==='read'?'rd':''}">${ic(!m.at?'x':m.status==='read'?'ck2':'ck',14)}</span>`:''}</span></div>`}
+function paint(){const el=$('#msgs'),n=el.scrollHeight-el.scrollTop-el.clientHeight<140;el.innerHTML=S.msgs.length?S.msgs.map(bub).join(''):`<div class="em">Todavía no hay mensajes.<br>Escribí el primero.</div>`;n&&(el.scrollTop=el.scrollHeight)}
+$('#msgs').onclick=e=>{const v=e.target.closest('[data-v]');if(v)return fsView(`<img src="${v.dataset.v}">`,v.dataset.v);if(e.target.closest('a,audio'))return;const b=e.target.closest('.b');b&&msgMenu(S.msgs.find(m=>m.id===b.dataset.id))};
+function fsView(h,dl){const f=$('#fs');f.innerHTML=`<button class="ic" style="position:absolute;top:calc(10px + env(safe-area-inset-top));right:8px;z-index:2" id="fx">${ic('x')}</button>${h}${dl?`<a class="pri c" style="position:absolute;bottom:24px;width:auto;padding:12px 22px;text-decoration:none;color:#fff" href="${dl}" target="_blank" download="noro.jpg">Descargar</a>`:''}`;f.classList.add('on');$('#fx').onclick=()=>{f.classList.remove('on');f.innerHTML='';clearTimeout(svT)}}
+function msgMenu(m){if(!m||m.deleted)return;const mine=m.sender===me.uid,pv=m.text||{image:'Foto',audio:'Nota de voz',file:m.name}[m.type],mr=db.doc(`chats/${S.chat.id}/messages/${m.id}`),it=[['Responder',()=>{S.reply={id:m.id,name:mine?'Vos':nm(S.users[m.sender]),text:pv};rbar();$('#inp').focus()}]];
+if(m.text)it.push(['Copiar',()=>navigator.clipboard?.writeText(m.text).then(()=>toast('Copiado.'))]);
+it.push(['Reenviar',()=>sheet('Reenviar a…',S.contacts.filter(i=>!S.blocked.includes(i)).map(i=>[esc(nm(S.users[i])),async()=>{const x={type:m.type,fwd:true};['text','url','name','dur'].forEach(k=>m[k]!=null&&(x[k]=m[k]));await send(x,i);toast('Mensaje reenviado.')}]))]);
+if(m.type==='image')it.push(['Descargar',()=>window.open(m.url,'_blank')]);
+if(mine&&m.type==='text')it.push(['Editar',()=>{S.edit=m;rbar();$('#inp').value=m.text;$('#inp').oninput();$('#inp').focus()}]);
+if(mine)it.push(['Eliminar',()=>ask('¿Eliminar este mensaje para todos?',()=>mr.update({deleted:true,text:'',url:null,type:'text'}).catch(err)),'dg']);sheet('Mensaje',it)}
+function rbar(){const r=S.edit?['Editando mensaje',S.edit.text]:S.reply?['Respondiendo a '+S.reply.name,S.reply.text]:null;$('#rb').innerHTML=r?`<div class="rbar"><span><b>${esc(r[0])}</b><br>${esc(r[1])}</span><button class="ic" id="rx">${ic('x',18)}</button></div>`:'';r&&($('#rx').onclick=()=>{S.reply=S.edit=null;$('#inp').value='';rbar()})}
+async function send(m,peer=S.chat.peer){if(S.blocked.includes(peer))return toast('Desbloqueá a este usuario para escribirle.');const id=cid(peer),pv=m.type==='text'?m.text:{image:'Foto',audio:'Nota de voz',file:'Archivo'}[m.type],ex=S.chats.find(c=>c.id===id);
+try{const d={participants:[me.uid,peer],lastMessage:pv,lastSender:me.uid,lastAt:ts(),unread:{[peer]:inc(1)},typing:{[me.uid]:0}};if(!ex)d.createdAt=ts();await db.doc('chats/'+id).set(d,{merge:true});await db.collection(`chats/${id}/messages`).add({sender:me.uid,at:ts(),status:'sent',...m})}catch(e){err(e)}}
+async function sendText(){const i=$('#inp'),t=i.value.trim();if(!t)return;if(S.edit){const e=S.edit;S.edit=null;rbar();i.value='';i.oninput();return db.doc(`chats/${S.chat.id}/messages/${e.id}`).update({text:t,edited:true}).catch(err)}
+const m={type:'text',text:t};if(S.reply)m.replyTo=S.reply;S.reply=null;rbar();i.value='';i.oninput();await send(m)}
+function markRead(){if(!S.chat||document.hidden)return;const b=db.batch();let n=0;if(me.privacy?.receipts!==false)S.msgs.forEach(m=>{if(m.sender!==me.uid&&m.status!=='read'){b.update(db.doc(`chats/${S.chat.id}/messages/${m.id}`),{status:'read'});n++}});
+const c=S.chats.find(x=>x.id===S.chat.id);if(c?.unread?.[me.uid]){b.set(db.doc('chats/'+S.chat.id),{participants:c.participants,unread:{[me.uid]:0}},{merge:true});n++}n&&b.commit().catch(()=>{})}
+
+/* ============ 7. ARCHIVOS Y AUDIO (Firebase Storage) ============ */
+function up(path,blob){return new Promise((res,rej)=>{const t=st.ref(path).put(blob),b=$('#up');b.hidden=false;b.firstElementChild.style.width='0';t.on('state_changed',s=>b.firstElementChild.style.width=100*s.bytesTransferred/s.totalBytes+'%',e=>{b.hidden=true;rej(e)},async()=>{b.hidden=true;res(await t.snapshot.ref.getDownloadURL())})})}
+const fpath=n=>`chats/${S.chat.id}/${Date.now()}_${n.replace(/[^\w.-]/g,'_')}`;
+async function preview(f){const b=await shrink(f),u=URL.createObjectURL(b);modal(`<h3>Vista previa</h3><img src="${u}" style="width:100%;max-height:50vh;object-fit:contain;border-radius:12px;margin-bottom:12px"><button class="pri" data-a="s">Enviar foto</button><button class="it" data-a="c">Cancelar</button>`,{c:()=>{},s:async()=>{try{await send({type:'image',url:await up(fpath('foto.jpg'),b)})}catch(e){err(e)}}})}
+async function sendFile(f){if(f.size>25e6)return toast('El archivo supera los 25 MB.');try{await send({type:'file',name:f.name,url:await up(fpath(f.name),f)})}catch(e){err(e)}}
+let rec=null;
+async function startRec(){if(!navigator.mediaDevices||!window.MediaRecorder)return toast('Tu navegador no permite grabar audio.');
+try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),mt=['audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t))||'',r=new MediaRecorder(s,mt?{mimeType:mt}:{}),ch=[];r.ondataavailable=e=>ch.push(e.data);rec={r,s,ch,t0:Date.now(),mt:r.mimeType};r.start();recUI();rec.iv=setInterval(recUI,500)}catch{toast('No se pudo acceder al micrófono. Revisá los permisos del navegador.')}}
+function stopRec(cancel){if(!rec||!rec.r)return;clearInterval(rec.iv);const R=rec;R.r.onstop=()=>{R.s.getTracks().forEach(t=>t.stop());if(cancel){rec=null;return recUI()}R.dur=Math.round((Date.now()-R.t0)/1000);R.blob=new Blob(R.ch,{type:R.mt});R.url=URL.createObjectURL(R.blob);R.done=true;recUI()};R.r.state!=='inactive'?R.r.stop():R.r.onstop()}
+function recUI(){const b=$('#rb');if(!b||S.reply||S.edit&&!rec)return rbar();if(!rec)return rbar();const s=Math.round((Date.now()-rec.t0)/1000),f=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+b.innerHTML=rec.done?`<div class="rbar"><audio controls src="${rec.url}"></audio><button class="ic dg" id="rd">${ic('trash',18)}</button><button class="ic" id="rs" style="background:var(--ac)">${ic('send',18)}</button></div>`:`<div class="rbar"><span class="rec">Grabando… ${f(s)}</span><button class="ic dg" id="rc">${ic('x',18)}</button><button class="ic" id="rs" style="background:var(--ac)">${ic('ck',18)}</button></div>`;
+const rs=$('#rs');if(rec.done){$('#rd').onclick=()=>{rec=null;recUI()};rs.onclick=async()=>{const R=rec;rec=null;recUI();try{await send({type:'audio',dur:R.dur,url:await up(fpath('nota.'+(R.mt.includes('mp4')?'m4a':'webm')),R.blob)})}catch(e){err(e)}}}else{$('#rc').onclick=()=>stopRec(true);rs.onclick=()=>stopRec(false)}}
+
+/* ============ 8. ESTADOS (24 h, expiración por TTL de Firestore) ============ */
+let svT;
+function fSts(){const mine=S.sts.filter(s=>s.uid===me.uid),g={};S.sts.filter(s=>s.uid!==me.uid).forEach(s=>(g[s.uid]=g[s.uid]||[]).push(s));
+const ring=(u,l)=>`<div class="ring ${l.some(s=>!s.viewers?.includes(me.uid))?'new':''}">${av(u,48)}</div>`;
+$('#ct').innerHTML=`<button class="st" id="ms"><div class="ring ${mine.length?'new':''}">${av(me,48)}</div><span><b>Mi estado</b><br><small class="mu">${mine.length?T(mine.at(-1).createdAt)+' · '+mine.reduce((a,s)=>a+(s.viewers?.length||0),0)+' vistas':'Tocá para publicar'}</small></span><span class="ic" id="ps" style="background:var(--ac)">${ic('plus')}</span></button><div class="sec">Estados de tus contactos</div>`+(Object.keys(g).length?Object.entries(g).map(([u,l])=>`<button class="li" data-u="${u}">${ring(S.users[u],l)}<div class="m"><b>${esc(nm(S.users[u]))}</b><small>${T(l.at(-1).createdAt)}</small></div></button>`).join(''):'<p class="mu" style="padding:8px">Tus contactos todavía no publicaron estados.</p>');
+$('#ms').onclick=e=>mine.length&&!e.target.closest('#ps')?viewSt(mine):newSt();$$('[data-u]').forEach(b=>b.onclick=()=>viewSt(g[b.dataset.u]))}
+function newSt(){let f=null;modal(`<h3>Nuevo estado</h3><textarea id="stx" rows="3" placeholder="Escribí un texto…"></textarea><button class="it" data-a="f" data-k>Agregar foto o video</button><small class="mu" id="sfn"></small><button class="pri" data-a="p" data-k style="margin-top:10px">Publicar</button>`,{f:()=>pick('image/*,video/*',null,x=>{f=x;$('#sfn').textContent=x.name}),p:async b=>{const t=$('#stx').value.trim();if(!t&&!f)return toast('Agregá un texto, foto o video.');if(f&&f.size>25e6)return toast('El archivo supera los 25 MB.');b.disabled=true;b.textContent='Publicando…';
+try{const d={uid:me.uid,type:'text',text:t,createdAt:ts(),expiresAt:firebase.firestore.Timestamp.fromMillis(Date.now()+864e5),viewers:[]};if(f){const v=f.type.startsWith('video');d.type=v?'video':'image';d.url=await st.ref(`statuses/${me.uid}/${Date.now()}`).put(v?f:await shrink(f)).then(s=>s.ref.getDownloadURL())}await db.collection('statuses').add(d);close();toast('Estado publicado.')}catch(e){b.disabled=false;b.textContent='Publicar';err(e)}}})}
+function viewSt(l,i=0){clearTimeout(svT);if(i>=l.length)return $('#fs').classList.remove('on');const s=l[i],own=s.uid===me.uid;
+fsView(`<div class="pbar">${l.map((_,k)=>`<i class="${k<=i?'d':''}"></i>`).join('')}</div>${s.type==='video'?`<video src="${esc(s.url)}" autoplay playsinline controls></video>`:s.type==='image'?`<img src="${esc(s.url)}">`:''}${s.type==='text'?`<div class="tx">${esc(s.text)}</div>`:s.text?`<p style="position:absolute;bottom:90px;padding:0 20px;text-align:center">${esc(s.text)}</p>`:''}<div style="position:absolute;inset:60px 0 90px;display:flex"><div style="flex:1" id="pv"></div><div style="flex:1" id="nx"></div></div>${own?`<div style="position:absolute;bottom:20px;display:flex;gap:10px"><button class="ghost c" style="width:auto;padding:10px 16px;gap:6px" id="vw">${ic('eye',18)} ${s.viewers?.length||0}</button><button class="ghost c dg" style="width:auto;padding:10px 16px" id="dl">${ic('trash',18)}</button></div>`:''}`);
+$('#pv').onclick=()=>viewSt(l,Math.max(0,i-1));$('#nx').onclick=()=>viewSt(l,i+1);
+if(!own&&!s.viewers?.includes(me.uid))db.doc('statuses/'+s.id).update({viewers:firebase.firestore.FieldValue.arrayUnion(me.uid)}).catch(()=>{});
+if(own){$('#vw').onclick=async()=>{clearTimeout(svT);await loadU(s.viewers||[]);modal(`<h3>Visto por ${s.viewers?.length||0}</h3>`+((s.viewers||[]).map(v=>`<div class="li">${av(S.users[v],40)}<b>${esc(nm(S.users[v]))}</b></div>`).join('')||'<p class="mu">Todavía nadie.</p>'))};
+$('#dl').onclick=()=>{clearTimeout(svT);ask('¿Eliminar este estado?',async()=>{await db.doc('statuses/'+s.id).delete().catch(err);$('#fs').classList.remove('on')})}}
+if(s.type==='video')$('#fs video').onended=()=>viewSt(l,i+1);else svT=setTimeout(()=>viewSt(l,i+1),5000)}
+
+/* ============ 9. AJUSTES, PRIVACIDAD Y PERFIL ============ */
+function fSet(){const r=(i,l,k)=>`<button class="li" data-s="${k}"><span class="ic">${ic(i)}</span><div class="m"><b>${l}</b></div></button>`;
+$('#ct').innerHTML=`<button class="st" data-s="prof">${av(me,56,1)}<span><b>${esc(nm(me))}</b><br><small class="mu">@${esc(me.username)}</small></span></button>`+r('user','Cuenta y perfil','edit')+r('lock','Privacidad','priv')+r('bell','Notificaciones','noti')+r('pal','Apariencia','look')+r('qr','Compartir mi perfil','qr')+r('info','Información de N0R0','info')+`<button class="li dg" data-s="out"><span class="ic">${ic('out')}</span><div class="m"><b>Cerrar sesión</b></div></button>`;
+$$('[data-s]').forEach(b=>b.onclick=()=>({prof:()=>prof(me.uid),edit:editProf,priv:privacy,noti:noti,look:look,qr:()=>qr(me),info:info,out:()=>ask('¿Cerrar sesión?',async()=>{await pres(false);unsubs.forEach(u=>u());stUnsub&&stUnsub();me=null;await auth.signOut()})})[b.dataset.s]())}
+function editProf(){let ph=me.photo;modal(`<h3>Editar perfil</h3><div class="row2"><input id="ef" value="${esc(me.first)}" placeholder="Nombre"><input id="el" value="${esc(me.last)}" placeholder="Apellido"></div><input id="eu" value="${esc(me.username)}" placeholder="Usuario" autocapitalize="off"><input id="eb2" value="${esc(me.bio)}" placeholder="Descripción" maxlength="90"><input id="ep" type="tel" value="${esc(me.phone)}" placeholder="Teléfono"><button class="it" data-a="f" data-k>Cambiar foto de perfil</button><button class="pri" data-a="s" data-k>Guardar cambios</button>`,{f:()=>pick('image/*',null,async f=>{ph=await toData(await shrink(f,256));toast('Foto lista. Guardá los cambios.')}),
+s:async b=>{const f=$('#ef').value.trim(),l=$('#el').value.trim(),nu=$('#eu').value.trim().toLowerCase();if(!f||!l)return toast('Completá nombre y apellido.');if(!/^[a-z0-9_.]{3,20}$/.test(nu))return toast('Usuario: 3 a 20 letras, números, punto o guion bajo.');b.disabled=true;
+const d={first:f,last:l,searchName:(f+' '+l).toLowerCase(),bio:$('#eb2').value.trim(),phone:$('#ep').value.trim(),photo:ph||null};
+try{if(nu!==me.usernameLower){await db.runTransaction(async t=>{const n=db.doc('usernames/'+nu);if((await t.get(n)).exists)throw Error('Ese nombre de usuario ya está en uso.');t.set(n,{uid:me.uid});t.delete(db.doc('usernames/'+me.usernameLower));t.update(db.doc('users/'+me.uid),{...d,username:nu,usernameLower:nu})})}else await db.doc('users/'+me.uid).update(d);close();toast('Perfil actualizado.');fill()}catch(e){b.disabled=false;err(e)}}})}
+function privacy(){const sel=(k,v)=>`<select data-p="${k}">${[['all','Todos'],['contacts','Mis contactos'],['none','Nadie']].map(o=>`<option value="${o[0]}" ${(me.privacy?.[k]||'all')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>`,tg=(k,l)=>`<div class="tr"><span>${l}</span><input type="checkbox" data-t="${k}" ${me.privacy?.[k]!==false?'checked':''}></div>`;
+loadU(S.blocked).then(()=>{modal(`<h3>Privacidad</h3><div class="tr"><span>Quién ve mi foto</span>${sel('photo')}</div><div class="tr"><span>Quién ve mi última conexión</span>${sel('lastSeen')}</div>${tg('online','Mostrar estado en línea')}${tg('receipts','Confirmaciones de lectura')}<div class="sec">Bloqueados</div>${S.blocked.map(b=>`<div class="tr"><span>${esc(nm(S.users[b]))}</span><button class="ghost" style="width:auto;margin:0;padding:6px 12px" data-ub="${b}">Desbloquear</button></div>`).join('')||'<p class="mu">Ninguno.</p>'}<p class="mu" style="margin-top:12px;font-size:12px">Estas opciones se aplican desde la app. Los mensajes todavía no tienen cifrado de extremo a extremo.</p>`);
+$$('#sheet [data-p]').forEach(s=>s.onchange=()=>db.doc('users/'+me.uid).update({['privacy.'+s.dataset.p]:s.value}).catch(err));$$('#sheet [data-t]').forEach(c=>c.onchange=()=>db.doc('users/'+me.uid).update({['privacy.'+c.dataset.t]:c.checked}).catch(err));$$('#sheet [data-ub]').forEach(b=>b.onclick=()=>{db.doc(`users/${me.uid}/blocked/${b.dataset.ub}`).delete().catch(err);b.parentElement.remove()})})}
+function noti(){modal(`<h3>Notificaciones</h3><div class="tr"><span>Avisarme de mensajes y solicitudes</span><input type="checkbox" id="nt" ${localStorage.noroN!=='0'?'checked':''}></div><p class="mu" style="font-size:12px">Con la app abierta o en segundo plano. Las notificaciones push con la app cerrada se activan al empaquetar el APK (Firebase Cloud Messaging).</p>`);$('#nt').onchange=async e=>{localStorage.noroN=e.target.checked?'1':'0';if(e.target.checked&&'Notification'in window&&Notification.permission==='default')await Notification.requestPermission()}}
+const ACC={Violeta:['#6a4bc4','#9a82e8'],'Azul grisáceo':['#4a6a9a','#86a6d6'],Grafito:['#4d4d63','#a5a5c0']};
+function setAcc(n){const a=ACC[n]||ACC.Violeta;document.documentElement.style.setProperty('--ac',a[0]);document.documentElement.style.setProperty('--ac2',a[1]);localStorage.noroA=n}
+const look=()=>sheet('Apariencia (tema oscuro)',Object.keys(ACC).map(n=>[n,()=>setAcc(n)]));setAcc(localStorage.noroA||'Violeta');
+const info=()=>modal(`<div class="c" style="flex-direction:column;gap:6px">${logo(50)}<h3>N0R0 v1.0.0</h3><p class="mu" style="text-align:center">Prototipo funcional sobre Firebase. Los mensajes viajan por Firebase con reglas de acceso por participante, pero aún no tienen cifrado de extremo a extremo.</p><button class="ghost" data-a="r">Cambiar configuración de Firebase</button></div>`,{r:()=>ask('Se cerrará la sesión y se borrará la configuración guardada.',()=>{localStorage.removeItem('noro_fb');auth?.signOut().finally(()=>location.reload())})});
+
+/* ============ 10. ARRANQUE ============ */
+setTimeout(()=>{if(!cfg||!cfg.apiKey)return setupView();
+try{firebase.initializeApp(cfg);if(typeof firebase.analytics==="function")try{firebase.analytics()}catch{};auth=firebase.auth();db=firebase.firestore();st=firebase.storage()}catch(e){return setupView()}
+auth.onAuthStateChanged(u=>{if(regBusy)return;u?enter(u.uid).catch(err):(me=null,authView(false))})},1500);
+</script></body></html>
